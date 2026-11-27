@@ -6,7 +6,7 @@
 
 ## Project objective
 
-Forecast quarterly FDI equity inflows into India using past inflows, exchange-rate information and a dated policy-regime indicator. This is a regression application that also discusses the limitations of forecasting volatile capital flows.
+Forecast quarterly FDI equity inflows into India using past inflows, exchange-rate information and a dated policy-regime indicator. The task is a regression application that also discusses the limitations of forecasting volatile capital flows.
 
 ## Dataset and modelling design
 
@@ -30,15 +30,17 @@ The selected model is Ridge Regression (alpha = 100).
 
 The positive R² is modest; it should not be described as high predictive accuracy. This is an educational forecasting exercise, not a production forecast or causal estimate.
 
-## Repository structure
+## Repository contents
 
 ```text
 data/
   dpiit_monthly_fdi_raw.csv
   dpiit_monthly_fdi_clean.csv
   quarterly_fdi_equity_inflows.csv
-src/run_analysis.py
-notebooks/01_quarterly_fdi_analysis.ipynb
+src/
+  run_analysis.py
+notebooks/
+  01_quarterly_fdi_analysis.ipynb
 results/
   model_metrics.csv
   test_predictions.csv
@@ -49,13 +51,18 @@ docs/
   DATA_SOURCES_AND_LIMITATIONS.md
   MODEL_CARD.md
 report/
+  FDI_Quarterly_Short_Communication.pdf
   FDI_Quarterly_Short_Communication.tex
+  figures/
+    quarterly_fdi_trend.png
+    quarterly_model_comparison.png
+    quarterly_test_forecasts.png
 PROBLEM.md
 STATUS.md
 requirements.txt
 ```
 
-The report PDF is currently at the repository root: [FDI_Quarterly_FDI_Forecasting_Problem_71_Serial_72.pdf](FDI_Quarterly_FDI_Forecasting_Problem_71_Serial_72.pdf).
+The report PDF is also retained at the repository root for convenience: [open PDF](FDI_Quarterly_FDI_Forecasting_Problem_71_Serial_72.pdf).
 
 ## Reproduce the analysis
 
@@ -66,7 +73,7 @@ pip install -r requirements.txt
 python src/run_analysis.py
 ```
 
-The script writes model metrics, forecasts, data-quality checks and report figures to the project folders. The supplementary sector-wise cumulative workbook is reference material; it is not used as a quarterly time series.
+The script writes model metrics, forecasts, data-quality checks and report figures to the project folders. The supplementary sector-wise cumulative workbook is reference material; it is not used as a quarterly time series and is not included in this repository version.
 
 ## Data provenance and limitations
 
