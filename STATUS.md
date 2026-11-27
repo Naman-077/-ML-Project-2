@@ -7,7 +7,7 @@
 - [x] Selected regularisation with expanding-window cross-validation inside training only.
 - [x] Compared Linear, Ridge, Lasso, polynomial-Ridge, persistence and seasonal-naive models.
 - [x] Added monthly and quarterly datasets, Python analysis script, notebook, metrics, predictions, quality checks and methodology documentation.
-- [x] Added the short communication PDF, LaTeX source and all three chart figures under report/.
+- [x] Added the short communication PDF, LaTeX source and all three SVG chart figures under report/figures/ for inline GitHub display..
 
 **Final selected model:** Ridge Regression (alpha = 100)  
 **Chronological test R²:** 0.1 when rounded to one decimal (unrounded: 0.0891).  

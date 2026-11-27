@@ -54,15 +54,26 @@ report/
   FDI_Quarterly_Short_Communication.pdf
   FDI_Quarterly_Short_Communication.tex
   figures/
-    quarterly_fdi_trend.png
-    quarterly_model_comparison.png
-    quarterly_test_forecasts.png
+    quarterly_fdi_trend.svg
+    quarterly_model_comparison.svg
+    quarterly_test_forecasts.svg
 PROBLEM.md
 STATUS.md
 requirements.txt
 ```
 
 The report PDF is also retained at the repository root for convenience: [open PDF](FDI_Quarterly_FDI_Forecasting_Problem_71_Serial_72.pdf).
+
+## Figures
+
+### Quarterly FDI trend
+![Quarterly FDI equity inflows in India](report/figures/quarterly_fdi_trend.svg)
+
+### Test RMSE comparison
+![Model comparison on the chronological test set](report/figures/quarterly_model_comparison.svg)
+
+### Observed versus forecast values
+![Observed and forecast FDI equity inflows](report/figures/quarterly_test_forecasts.svg)
 
 ## Reproduce the analysis
 
@@ -73,7 +84,7 @@ pip install -r requirements.txt
 python src/run_analysis.py
 ```
 
-The script writes model metrics, forecasts, data-quality checks and report figures to the project folders. The supplementary sector-wise cumulative workbook is reference material; it is not used as a quarterly time series and is not included in this repository version.
+The script writes model metrics, forecasts, data-quality checks and report figures to the project folders. The three repository preview charts are stored as SVG so GitHub can display them inline. The supplementary sector-wise cumulative workbook is reference material; it is not used as a quarterly time series and is not included in this repository version.
 
 ## Data provenance and limitations
 

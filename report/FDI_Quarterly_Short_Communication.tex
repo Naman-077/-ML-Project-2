@@ -5,6 +5,7 @@
 \usepackage{microtype}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
+\usepackage{svg}
 \usepackage{booktabs,tabularx,array,multirow}
 \usepackage{url}
 \usepackage{hyperref}
@@ -35,7 +36,7 @@
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
 \captionsetup{font=footnotesize,labelfont=bf}
-\graphicspath{{figures/}}
+% Figures are vector SVG assets in figures/. Compile with pdflatex -shell-escape.
 \begin{document}
 \twocolumn[
 \begin{@twocolumnfalse}
@@ -147,19 +148,19 @@ Linear Regression with lags & 33,460.46 & 50,778.99 & 45,180.80 & 49.74 & -2.9 \
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\columnwidth]{quarterly_fdi_trend.png}
+\includesvg[width=\columnwidth]{figures/quarterly_fdi_trend}
 \caption{Quarterly FDI equity inflows in INR crore, created by summing three monthly DPIIT observations per Indian financial quarter.}
 \end{figure}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.88\textwidth]{quarterly_test_forecasts.png}
+\includesvg[width=0.88\textwidth]{figures/quarterly_test_forecasts}
 \caption{Observed and forecast FDI equity inflows in the final 13-quarter chronological test set. The selected Ridge forecast and two naive baselines are shown.}
 \end{figure*}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\columnwidth]{quarterly_model_comparison.png}
+\includesvg[width=\columnwidth]{figures/quarterly_model_comparison}
 \caption{RMSE comparison across regression models and baselines on the chronological test period.}
 \end{figure}
 
