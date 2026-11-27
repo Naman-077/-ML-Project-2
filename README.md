@@ -84,7 +84,7 @@ pip install -r requirements.txt
 python src/run_analysis.py
 ```
 
-The script writes model metrics, forecasts, data-quality checks and report figures to the project folders. The three repository preview charts are stored as SVG so GitHub can display them inline. The supplementary sector-wise cumulative workbook is reference material; it is not used as a quarterly time series and is not included in this repository version.
+The script writes model metrics, forecasts, data-quality checks and report figures to the project folders. The three repository preview charts are stored as SVG so GitHub can display them inline. The checked-in TeX source uses the same SVG figures; to rebuild the PDF, install Inkscape and run `pdflatex -shell-escape FDI_Quarterly_Short_Communication.tex` from the `report/` directory (run twice for references and figure placement). The supplementary sector-wise cumulative workbook is reference material; it is not used as a quarterly time series and is not included in this repository version.
 
 ## Data provenance and limitations
 
