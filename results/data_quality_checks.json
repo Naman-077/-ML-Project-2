@@ -1,0 +1,21 @@
+{
+  "source": "DPIIT Table No. 17(a), October 2014 to December 2025",
+  "monthly_rows": 135,
+  "first_month": "2014-10-01",
+  "last_month": "2025-12-01",
+  "monthly_sequence_has_no_gaps": true,
+  "duplicate_months": 0,
+  "monthly_sum_inr_crore": 4053460.0,
+  "official_published_cumulative_inr_crore": 4053468.0,
+  "difference_due_to_monthly_display_rounding_inr_crore": -8.0,
+  "difference_percent_of_published_cumulative": -0.00019736186396438802,
+  "complete_quarters": 45,
+  "all_quarters_have_three_months": true,
+  "quarterly_sum_equals_monthly_sum": true,
+  "quarterly_start": "FY2014-15 Q3",
+  "quarterly_end": "FY2025-26 Q3",
+  "monthly_fx_range_inr_per_usd": [
+    61.342,
+    90.0913
+  ]
+}
