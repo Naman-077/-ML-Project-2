@@ -1,0 +1,7 @@
+Model,Forward_CV_RMSE_INR_crore,Selected_parameters,RMSE_INR_crore,MAE_INR_crore,MAPE_percent,R2
+Ridge regression,27738.765248,"{""ridge__alpha"": 100}",24643.426598,21116.419355,21.179317,0.089132
+Polynomial degree 2 + Ridge,28604.66957,"{""ridge__alpha"": 1000}",25391.967163,19873.32574,17.771942,0.032956
+Lasso regression,32959.106639,"{""lasso__alpha"": 100}",50217.45531,44652.297815,49.200486,-2.78236
+Linear regression with lags,33460.460099,{},50778.99289,45180.804276,49.735658,-2.867423
+Persistence baseline,38993.131059,{'forecast':'fdi_lag1'},27846.626684,20393.230769,17.528459,-0.163051
+Seasonal naive baseline,41675.494239,{'forecast':'fdi_lag4'},27516.300731,24233.615385,23.354547,-0.135621

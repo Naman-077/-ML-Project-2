@@ -1,0 +1,24 @@
+{
+  "project_allocation_serial_no": 72,
+  "problem_no": 71,
+  "monthly_observations": 135,
+  "quarterly_observations": 45,
+  "usable_modeling_observations": 41,
+  "train_observations": 28,
+  "test_observations": 13,
+  "train_first_quarter": "FY2015-16 Q3",
+  "train_last_quarter": "FY2022-23 Q2",
+  "test_first_quarter": "FY2022-23 Q3",
+  "test_last_quarter": "FY2025-26 Q3",
+  "selected_model_by_training_only_forward_cv": "Ridge regression",
+  "selected_test_metrics": {
+    "RMSE_INR_crore": 24643.426597653546,
+    "MAE_INR_crore": 21116.419354750586,
+    "MAPE_percent": 21.179317322728718,
+    "R2": 0.08913151987123102
+  },
+  "data_source": "https://www.dpiit.gov.in/static/uploads/2026/04/6ccfc96c34d2eafca90cd491e2ec0b4a.pdf",
+  "policy_source": "https://www.dpiit.gov.in/static/uploads/2025/07/e6c4b62b2af92e19a3ffd3092dd2902b.pdf",
+  "policy_dummy": "Post-17-Apr-2020 Press Note No. 3 regime, lagged one quarter; not a causal estimate.",
+  "r2_interpretation": "R2 is not restricted to [0,1]; the reported value is the untouched chronological test-set result."
+}
