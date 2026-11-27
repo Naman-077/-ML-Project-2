@@ -1,0 +1,222 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[a4paper,margin=0.62in,top=0.72in,bottom=0.68in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{placeins}
+\definecolor{navy}{RGB}{28,61,96}
+\definecolor{lightblue}{RGB}{232,240,248}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,pdftitle={Forecasting Quarterly FDI Equity Inflows into India},pdfauthor={Naman Bansal}}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection.}{0.35em}{}
+\titleformat{\subsection}{\normalsize\bfseries\itshape\color{navy}}{\thesubsection}{0.35em}{}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\setlength{\columnsep}{0.24in}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{1.5pt}
+\setlist{nosep,leftmargin=1.2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{navy} ML Application Assignment | Short Communication}
+\fancyhead[R]{\footnotesize\color{navy} Allocation Serial No. 72 | Problem No. 71}
+\fancyfoot[L]{\scriptsize ML Application Assignment - University of Delhi}
+\fancyfoot[R]{\scriptsize Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\captionsetup{font=footnotesize,labelfont=bf}
+\graphicspath{{figures/}}
+\begin{document}
+\twocolumn[
+\begin{@twocolumnfalse}
+\begin{center}
+{\Large\bfseries\color{navy} Forecasting Quarterly FDI Equity Inflows into India Using Classical Machine-Learning Models\par}
+\vspace{5pt}
+{\normalsize Naman Bansal\par}
+\vspace{2pt}
+{\small Department of Computer Science, University of Delhi, New Delhi, India\\
+B.Sc. (Hons.) Computer Science | Machine Learning Application Assignment\\
+University Roll No.: 24020570065 | Problem No.: 71 | Project Allocation Serial No.: 72\\
+Article type: Short Communication | SDG 17: Partnerships for the Goals | SDG 8: Decent Work and Economic Growth\par}
+\end{center}
+\vspace{4pt}
+\noindent\textbf{Abstract.} Foreign direct investment (FDI) equity inflows are volatile and are affected by global conditions, domestic investment opportunities, exchange-rate movements and policy changes. This study develops a one-quarter-ahead forecasting experiment for India's FDI equity inflows using classical regression models aligned with the assigned Machine Learning problem. The monthly Department for Promotion of Industry and Internal Trade (DPIIT) route-wise series from October 2014 to December 2025 contains 135 observations, including the monthly conversion rate from Indian rupees to US dollars and total equity inflows. Monthly rupee inflows are aggregated by India's financial quarters to create 45 complete quarterly observations; the target is measured in INR crore. Lagged quarterly inflows, lagged exchange-rate averages, a lagged policy-regime indicator and deterministic quarter-of-year terms are used as predictors. The first 70\% of usable observations form the training period and the final 30\% form an untouched chronological test period. Hyperparameters are selected using expanding-window time-series cross-validation within the training period. Ridge regression gives the lowest forward-validation RMSE and a test RMSE of 24,643 INR crore, MAPE of 21.18\% and R\textsuperscript{2} of 0.1 (unrounded 0.0891). It improves on persistence and seasonal-naive baselines in test RMSE, although the low positive R\textsuperscript{2} indicates limited explanatory power. The result is therefore a modest forecasting improvement rather than evidence of highly accurate prediction.\par
+\vspace{3pt}
+\noindent\textbf{Keywords:} foreign direct investment; FDI equity inflow; India; quarterly forecasting; linear regression; Ridge; Lasso; exchange rate; policy dummy; time-series validation.\par
+\vspace{7pt}\hrule\vspace{6pt}
+\end{@twocolumnfalse}
+]
+
+\section{Introduction}
+Foreign direct investment can support capital formation, technology transfer, productive capacity and employment. Equity inflows are, however, lumpy: a small number of large transactions can cause sharp quarter-to-quarter changes. Exchange-rate movements and changes in the regulatory environment may also affect both the value and timing of foreign investment. The assigned problem asks for quarterly forecasting of FDI equity inflows into India using past inflows, exchange rates and policy-change indicators, and requires comparison of linear, polynomial, Ridge and Lasso regression using a time-ordered split.
+
+The earlier annual pilot was inadequate for this task because annual values cannot represent within-year variation. The present analysis instead uses an official monthly DPIIT route-wise table and aggregates the monthly values to genuine Indian financial quarters. The objective is not to force a high score, but to build a reproducible, leakage-aware experiment and report its actual out-of-sample performance.
+
+\section{Related Work and Forecasting Context}
+Classical regression remains useful for short and moderately sized time series because it is interpretable, computationally light and suitable for a university-level comparison of lag-based forecasting methods. Regularisation is particularly relevant when lagged values and macroeconomic predictors are correlated. Ridge regression shrinks coefficients continuously through an L2 penalty, whereas Lasso uses an L1 penalty and can shrink weak coefficients to zero. Polynomial expansion can represent nonlinear relationships, but it also increases model complexity and can overfit small samples.
+
+For time-ordered data, random shuffling is inappropriate because it allows later observations to influence training. This study therefore preserves chronology for both model selection and final testing. A persistence forecast and a same-quarter-last-year forecast are included as baselines so that machine-learning results are not judged in isolation.
+
+\section{Dataset and Preprocessing}
+\subsection{Source and observation period}
+The primary source is DPIIT Table No. 17(a), titled ``Month-wise \& Route-wise FDI Equity Inflow Received During the Period from October 2014 to December 2025''. The table reports the conversion rate from INR to USD, the Government route, Automatic route, Acquisition of shares and the Grand Total. Amounts are presented in INR crore, with USD million equivalents in parentheses [1]. The table's note states that figures are provisional and subject to notification by RBI in its monthly bulletin.
+
+The source contains 135 consecutive months from October 2014 through December 2025. As a transcription check, the displayed monthly Grand Total values sum to INR 4,053,460 crore, compared with the PDF-reported cumulative amount of INR 4,053,468 crore. The INR 8 crore difference (approximately 0.0002\%) is consistent with the monthly rows being displayed in rounded whole crores; the values are not adjusted to force an exact match. Each three-month group is aggregated into an Indian financial quarter: April-June (Q1), July-September (Q2), October-December (Q3) and January-March (Q4). This produces 45 complete quarterly observations, from FY2014-15 Q3 through FY2025-26 Q3. Quarterly FDI is the sum of the three monthly Grand Total INR amounts; the quarterly exchange-rate feature is the arithmetic mean of the three monthly INR-per-USD conversion rates.
+
+\subsection{Target and unit choice}
+The target is total FDI equity inflow in INR crore. This keeps the target in the native rupee unit reported by DPIIT. The exchange rate is included as a separate lagged predictor. Using the USD-converted total as the target while also including the same-period conversion rate could introduce a mechanical relationship because the USD value is derived from the rupee value and the conversion rate. The rupee target avoids that particular issue.
+
+\subsection{Predictors and policy indicator}
+The predictor set comprises: (i) previous-quarter FDI inflow ($t-1$); (ii) same-quarter-previous-year FDI inflow ($t-4$); (iii) the previous quarter's mean INR/USD conversion rate ($t-1$); (iv) the mean conversion rate from two quarters earlier ($t-2$); (v) the previous quarter's policy-regime dummy; and (vi) sine and cosine terms for the known financial quarter to represent quarterly seasonality. All observed-value predictors are lagged so that no information from the forecast quarter is used.
+
+The policy indicator is based on DPIIT Press Note No. 3 (2020 Series), dated 17 April 2020. The note amended the FDI policy so that an entity from a country sharing a land border with India, or an investment with a beneficial owner situated in or a citizen of such a country, could invest only through the Government route [2]. A post-event regime flag is set from April 2020 onward and lagged one quarter in the model. It represents the timing of a documented policy change; it does not estimate the causal effect of that policy.
+
+The user-supplied sector-wise spreadsheet was not used as the forecasting target. It contains cumulative sector totals for a long period, not timestamped quarterly observations. It remains supplementary descriptive data and is not combined with the DPIIT monthly time series.
+
+\begin{table}[H]
+\centering\small
+\caption{Dataset construction summary.}
+\begin{tabularx}{\columnwidth}{@{}lX@{}}
+\toprule
+Item & Value \\
+\midrule
+Official monthly period & Oct 2014-Dec 2025 \\
+Monthly observations & 135 \\
+Quarter aggregation & Indian financial year \\
+Quarterly observations & 45 \\
+Target & FDI equity inflow (INR crore) \\
+Quarterly FX feature & Mean INR per USD \\
+Usable rows after lags & 41 \\
+Training / test & 28 / 13 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Methodology}
+\subsection{Models}
+Four syllabus-aligned estimators are compared. Linear Regression fits a linear mapping from the lagged features to the next-quarter inflow. Ridge Regression minimises squared error with an L2 coefficient penalty. Lasso Regression uses an L1 penalty. Polynomial Regression expands the predictors to degree two and applies Ridge regularisation to limit coefficient instability. Features are standardised inside each model pipeline so that scaling parameters are fitted on the training data only.
+
+The persistence baseline predicts $\hat y_t=y_{t-1}$. The seasonal-naive baseline predicts $\hat y_t=y_{t-4}$. These baselines are not machine-learning models; they provide a minimum reference for judging whether regression adds forecasting value.
+
+\subsection{Time-ordered evaluation}
+After construction of the lagged features, 41 rows remain. The first 28 chronological rows (70\%) are used for training and model selection; the final 13 rows (30\%) are held out for the final test. Within the training period, four expanding-window splits are used for time-series cross-validation. The Ridge and Lasso penalties and the polynomial-Ridge penalty are selected by minimum mean validation RMSE. The final test set is not used to tune model parameters or select a model.
+
+\subsection{Evaluation metrics}
+The models are evaluated using root mean squared error (RMSE), mean absolute error (MAE), mean absolute percentage error (MAPE) and coefficient of determination ($R^2$):
+\[
+\mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2},
+\]
+\[
+\mathrm{MAPE}=\frac{100}{n}\sum_{i=1}^{n}\left|\frac{y_i-\hat y_i}{y_i}\right|,
+\quad R^2=1-\frac{\sum_i(y_i-\hat y_i)^2}{\sum_i(y_i-\bar y)^2}.
+\]
+RMSE and MAE are reported in INR crore. MAPE is reported in percent. Importantly, $R^2$ is not mathematically restricted to the interval [0,1]. A negative value means that predictions perform worse than the test-set mean benchmark; a positive value indicates improvement over that benchmark. It is not legitimate to change observations or the test split merely to force a positive score.
+
+\section{Experimental Results}
+Ridge Regression with $\alpha=100$ has the lowest training-only forward-validation RMSE (27,738.77 INR crore) among the evaluated models. Its final test RMSE is 24,643.43 INR crore, MAE is 21,116.42 INR crore, MAPE is 21.18\% and $R^2$ is 0.1 when rounded to one decimal place (unrounded value 0.0891). The test $R^2$ is positive but small: the model explains approximately 8.9\% of the variance in the 13 held-out quarterly observations.
+
+The Ridge model's test RMSE is lower than the persistence baseline (27,846.63 INR crore) and seasonal-naive baseline (27,516.30 INR crore). The polynomial model has a slightly lower MAPE (17.77\%) but a higher RMSE and lower $R^2$ than Ridge. Ordinary Linear Regression and Lasso perform poorly in this split, with negative $R^2$ values. Thus, the positive result belongs to the tuned Ridge model, not to every regression method. R-squared values in the table are rounded to one decimal place; the accompanying CSV and JSON retain full precision (Ridge test $R^2=0.0891315$, which rounds to 0.1).
+
+\begin{table*}[t]
+\centering\small
+\caption{Model performance on the final chronological test set. Lower RMSE, MAE and MAPE are better; higher $R^2$ is better.}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Forward-CV RMSE & Test RMSE & Test MAE & Test MAPE (\%) & Test $R^2$ \\
+ & (INR crore) & (INR crore) & (INR crore) & & \\
+\midrule
+Ridge Regression ($\alpha=100$) & 27,738.77 & 24,643.43 & 21,116.42 & 21.18 & \textbf{0.1} \\
+Polynomial degree 2 + Ridge ($\alpha=1000$) & 28,604.67 & 25,391.97 & 19,873.33 & 17.77 & 0.0 \\
+Persistence baseline & 38,993.13 & 27,846.63 & 20,393.23 & 17.53 & -0.2 \\
+Seasonal-naive baseline & 41,675.49 & 27,516.30 & 24,233.62 & 23.35 & -0.1 \\
+Lasso Regression ($\alpha=100$) & 32,959.11 & 50,217.46 & 44,652.30 & 49.20 & -2.8 \\
+Linear Regression with lags & 33,460.46 & 50,778.99 & 45,180.80 & 49.74 & -2.9 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{quarterly_fdi_trend.png}
+\caption{Quarterly FDI equity inflows in INR crore, created by summing three monthly DPIIT observations per Indian financial quarter.}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{quarterly_test_forecasts.png}
+\caption{Observed and forecast FDI equity inflows in the final 13-quarter chronological test set. The selected Ridge forecast and two naive baselines are shown.}
+\end{figure*}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{quarterly_model_comparison.png}
+\caption{RMSE comparison across regression models and baselines on the chronological test period.}
+\end{figure}
+
+\section{Discussion}
+The main result is a small but positive test-set $R^2$ for Ridge Regression, together with a lower RMSE than the two simple baselines. Regularisation appears useful because the lagged inflow and exchange-rate variables can be correlated and the usable sample is small. The polynomial model is competitive but does not improve on Ridge in RMSE or $R^2$. Unregularised Linear Regression and Lasso are unstable in this experiment, demonstrating why model complexity and regularisation should be assessed with time-series validation rather than selected from training fit alone.
+
+The prediction chart also shows a limitation of the selected Ridge model: its forecasts vary less than the observed series and under-predict unusually large inflow quarters. This is a form of regression toward the mean. The very large quarter-to-quarter swings in FDI equity inflows make point forecasts difficult, especially when a small number of large transactions occur. A positive $R^2$ of 0.1 (unrounded 0.0891) should therefore not be described as high accuracy or as a reliable policy forecast.
+
+The reported FX values are lagged and are not used contemporaneously with the target quarter. The Press Note 3 indicator is also lagged, avoiding use of policy information that would not yet have been available at the forecast origin. The policy flag is a simplified dated regime indicator; many sector-specific policy revisions and changes in investor composition are not modelled.
+
+\section{Limitations}
+First, the selected DPIIT route-wise table begins in October 2014, so the experiment has 45 quarters rather than a long 2000-onward quarterly history. Second, after lag construction, only 41 observations are available and 13 are held out; performance estimates are consequently uncertain. Third, the DPIIT table labels the figures provisional and subject to notification by RBI. Fourth, the single post-Press Note 3 indicator cannot capture the full complexity of India's FDI policy environment and must not be interpreted causally. Fifth, the model does not include global risk sentiment, interest-rate differentials, GDP growth, commodity cycles, sector composition or large deal-level events. These variables may improve future forecasts if consistent quarterly observations can be obtained without introducing leakage.
+
+\section{Conclusion and Future Work}
+This study replaces an unsuitable annual pilot with an actual quarterly time series constructed from official monthly DPIIT equity inflow observations. Monthly rupee totals are aggregated into Indian financial quarters; lagged FDI, prior-quarter exchange rates and a documented policy-regime indicator are used in a one-quarter-ahead experiment. Ridge Regression is selected by training-only expanding-window validation and obtains a positive test $R^2$ of 0.1 when rounded to one decimal place (unrounded 0.0891), with lower RMSE than persistence and seasonal-naive forecasts. The improvement is modest and uncertainty remains high. Future work should extend the series using a consistent RBI/DPIIT quarterly release history, add independently sourced macroeconomic variables, document additional policy events and evaluate repeated rolling-origin forecasts.
+
+\section*{Declarations}
+\noindent\textbf{Data availability.} The monthly source transcription, derived quarterly dataset, model code, prediction outputs and figures are included with this project. The source is DPIIT Table No. 17(a) [1].\\
+\textbf{Conflict of interest.} None declared.\\
+\textbf{Funding.} No external funding.\\
+\textbf{AI assistance.} AI assistance was used for code preparation, data transformation, analysis support and language editing. The student should review the data transcription, sources, code and numerical outputs before submission and take responsibility for the final work.
+
+\section*{References}
+\begin{enumerate}[leftmargin=1.4em,label={[\arabic*]},itemsep=2pt]
+\item Department for Promotion of Industry and Internal Trade, Ministry of Commerce and Industry, Government of India, ``Table No. 17(a): Month-wise \& Route-wise FDI Equity Inflow Received During the Period from October 2014 to December 2025,'' 2026. \url{https://www.dpiit.gov.in/static/uploads/2026/04/6ccfc96c34d2eafca90cd491e2ec0b4a.pdf}
+\item Department for Promotion of Industry and Internal Trade, Government of India, ``Press Note No. 3 (2020 Series): Review of Foreign Direct Investment (FDI) Policy,'' 17 April 2020. \url{https://www.dpiit.gov.in/static/uploads/2025/07/e6c4b62b2af92e19a3ffd3092dd2902b.pdf}
+\item Ministry of Commerce and Industry, ``Year- and Month-wise Foreign Direct Investment (FDI) Equity Inflow in India,'' Dataful dataset record, updated 22 October 2026. \url{https://dataful.in/datasets/18635/}
+\item Reserve Bank of India, Database on Indian Economy (DBIE), external sector statistics portal. \url{https://data.rbi.org.in/}
+\end{enumerate}
+
+\appendix
+\section{Test-Period Forecasts}
+Table A1 lists the observed quarterly inflows and forecasts from the selected Ridge model. Figures are INR crore and are rounded to the nearest crore. These are held-out forecasts, not fitted values.
+\begin{table*}[t]
+\centering\small
+\caption{Appendix A1. One-quarter-ahead test predictions.}
+\resizebox{0.95\textwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Financial quarter & Observed FDI & Ridge forecast & Forecast error \\
+ & (INR crore) & (INR crore) & (forecast - observed) \\
+\midrule
+FY2022-23 Q3 & 80,916 & 105,074 & 24,158 \\
+FY2022-23 Q4 & 76,362 & 104,997 & 28,635 \\
+FY2023-24 Q1 & 89,931 & 108,270 & 18,339 \\
+FY2023-24 Q2 & 78,945 & 111,657 & 32,712 \\
+FY2023-24 Q3 & 96,155 & 110,355 & 14,200 \\
+FY2023-24 Q4 & 102,869 & 107,975 & 5,106 \\
+FY2024-25 Q1 & 134,958 & 109,655 & -25,303 \\
+FY2024-25 Q2 & 114,074 & 112,373 & -1,701 \\
+FY2024-25 Q3 & 91,929 & 111,173 & 19,244 \\
+FY2024-25 Q4 & 80,967 & 109,100 & 28,133 \\
+FY2025-26 Q1 & 159,428 & 112,229 & -47,199 \\
+FY2025-26 Q2 & 143,974 & 115,280 & -28,694 \\
+FY2025-26 Q3 & 113,307 & 114,397 & 1,090 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+\end{document}
